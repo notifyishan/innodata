@@ -43,3 +43,13 @@ The five submitted examples are under [`submission/tasks/`](submission/tasks/). 
 ~/.local/bin/harbor run -p submission/tasks/date-bounds -a nop -k 1 -o pilot-output/replay -y
 ~/.local/bin/harbor run -p submission/tasks/date-bounds -a oracle -k 1 -o pilot-output/replay -y
 ```
+
+## Demo dashboard
+
+Start the local dashboard from the project folder in Windows PowerShell:
+
+```powershell
+py -3.12 dashboard.py
+```
+
+Open `http://127.0.0.1:8765/`. The dashboard reads the checked-in submission results and lets you inspect a challenge, read its Harbor logs, or download packages. It does not need Docker or a Gemini key. To play the walkthrough in the dashboard, put `track-1-demo.mp4` in `pilot-output/`. The video is a separate local artifact.

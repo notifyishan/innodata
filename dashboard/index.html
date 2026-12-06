@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Code Factory | Track 1</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Code Factory overview"><span class="brand-icon" aria-hidden="true">&gt;_</span><span><strong>Code Factory</strong><small>Track 1 workspace</small></span></a>
+    <nav aria-label="Workspace">
+      <a href="#overview" class="current"><span aria-hidden="true">◫</span>Overview</a>
+      <a href="#challenges"><span aria-hidden="true">▤</span>Challenges</a>
+      <a href="#workflow"><span aria-hidden="true">⌘</span>Workflow</a>
+      <a href="#demo"><span aria-hidden="true">▷</span>Demo</a>
+    </nav>
+    <div class="side-footer"><span class="repo-mark" aria-hidden="true">C</span><span><strong>Click</strong><small>pallets / click</small></span><a href="https://github.com/pallets/click" target="_blank" rel="noopener" aria-label="Open the Click repository">↗</a></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Track 1 submission</strong></div><a class="quiet-button" href="https://github.com/notifyishan/innodata" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a></header>
+    <div id="load-error" class="empty error" role="alert" hidden>Couldn’t load the submission report. Check that the dashboard is running from the factory checkout.</div>
+    <section id="overview" aria-labelledby="title">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><i></i> INNODATA AI HACKATHON</div><h1 id="title">Coding Task<br>Factory<span>.</span></h1><p>Five coding challenges built from Click and verified by Harbor.</p><div class="actions"><a class="button primary" href="#demo"><span aria-hidden="true">▶</span> Watch demo</a><a class="button hero-secondary" href="#challenges">Browse challenges</a></div></div>
+        <div class="hero-visual" aria-label="Expected Harbor results">
+          <div class="visual-header"><span><i></i> VALIDATION MATRIX</span><code>HARBOR 0.25.0</code></div>
+          <div class="visual-row"><div><small>Original checkout</small><strong>Baseline <code>nop</code></strong></div><b>0.0</b></div>
+          <div class="visual-row"><div><small>Reference patch applied</small><strong>Oracle <code>oracle</code></strong></div><b>1.0</b></div>
+          <div class="visual-foot"><span>✓</span> Existing Click tests pass in both runs</div>
+        </div>
+      </div>
+      <div id="metrics" class="metrics" aria-label="Submission metrics" aria-busy="true">
+        <article><span class="metric-icon">▤</span><strong id="task-count">—</strong><span>Verified challenges</span></article>
+        <article><span class="metric-icon">✓</span><strong id="test-count">—</strong><span>Feature tests</span></article>
+        <article><span class="metric-icon">⌘</span><strong id="reg-count">—</strong><span>Regressions passed per task</span></article>
+        <article><span class="metric-icon">◉</span><strong id="run-count">—</strong><span>Harbor checks passed</span></article>
+      </div>
+    </section>
+    <section id="challenges" class="section" aria-labelledby="challenge-title">
+      <div class="section-head"><div><div class="kicker">TASK LIBRARY</div><h2 id="challenge-title">Verified challenges</h2><p>Open a challenge to read its instructions and inspect the test evidence.</p></div><a class="button secondary" href="/packages.zip" download><span aria-hidden="true">↓</span> Download all tasks</a></div>
+      <div class="library"><div class="library-tools"><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search challenges</span><input id="search" type="search" placeholder="Search challenges…" disabled></label><span class="result-count" id="result-count" aria-live="polite">Loading challenges…</span></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Challenge</th><th scope="col">Baseline</th><th scope="col">Oracle</th><th scope="col">Feature tests</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="task-rows"></tbody></table></div>
+        <p id="no-results" class="empty" hidden>No challenges match your search.</p>
+      </div>
+    </section>
+    <section id="workflow" class="section" aria-labelledby="workflow-title">
+      <div class="section-head"><div><div class="kicker">UNDER THE HOOD</div><h2 id="workflow-title">How the factory works</h2><p>Every task starts from the same clean commit.</p></div><button id="copy-command" class="button secondary" type="button">Copy replay command</button></div>
+      <div class="workflow-grid"><article><span class="metric-icon">⌘</span><h3>Read Click</h3><p>Inspect the pinned checkout and compare the feature area with upstream code.</p></article><article><span class="metric-icon">✦</span><h3>Generate a task</h3><p>Gemini drafts the requirements and tests. The factory freezes the tests after the baseline check.</p></article><article><span class="metric-icon">✓</span><h3>Grade the patch</h3><p>Harbor applies the reference patch. Only tasks that pass both checks reach the verified set.</p></article></div>
+      <div class="commit-bar"><div><span class="kicker">BASE COMMIT</span><code id="base-commit">Loading…</code></div><a href="/validation.json" download="validation.json">Download validation report ↓</a></div>
+    </section>
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <div class="section-head"><div><div class="kicker">WALKTHROUGH</div><h2 id="demo-title">Watch the demo</h2><p>See a rejected candidate, a successful Harbor replay, and the five verified packages.</p></div><a class="button secondary" href="/demo-script.txt" target="_blank" rel="noopener">Read demo script</a></div>
+      <div class="video-frame" id="video-frame"><p id="video-note" class="empty">Checking for the local demo video…</p><video id="video" controls playsinline preload="metadata" hidden aria-label="Track 1 narrated walkthrough"></video></div>
+    </section>
+    <footer class="footer"><span>Code Factory · Innodata AI Hackathon</span><a href="https://github.com/notifyishan/innodata" target="_blank" rel="noopener">View source</a></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-header"><div><div class="kicker" id="detail-area"></div><h2 id="detail-title"></h2></div><form method="dialog"><button class="close" aria-label="Close challenge details">×</button></form></div><div class="dialog-body" id="detail-body"></div><div class="dialog-footer"><a class="button secondary" id="detail-download" download><span aria-hidden="true">↓</span> Download package</a></div></dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
