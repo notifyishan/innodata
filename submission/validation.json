@@ -1,0 +1,222 @@
+{
+  "base": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "validated": 5,
+  "tasks": [
+    {
+      "surface": "date-bounds",
+      "title": "Inclusive DateTime Range Validation",
+      "candidate": 1,
+      "evidence": "evidence/date-bounds",
+      "nop": {
+        "reward": 0.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 62.23,
+        "logs": "evidence/date-bounds/nop"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 69.68,
+        "logs": "evidence/date-bounds/oracle"
+      },
+      "model": "gemini-3.1-flash-lite",
+      "package": "tasks/date-bounds",
+      "task": "date-bounds"
+    },
+    {
+      "surface": "path-suffixes",
+      "title": "Path Suffix Filtering",
+      "candidate": 1,
+      "evidence": "evidence/path-suffixes",
+      "nop": {
+        "reward": 0.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 67.93,
+        "logs": "evidence/path-suffixes/nop"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 67.54,
+        "logs": "evidence/path-suffixes/oracle"
+      },
+      "model": "gemini-3.1-flash-lite",
+      "package": "tasks/path-suffixes",
+      "task": "path-suffixes"
+    },
+    {
+      "surface": "empty-help-sections",
+      "title": "Opt-in Omission of Empty Help Sections",
+      "candidate": 1,
+      "evidence": "evidence/empty-help-sections",
+      "nop": {
+        "reward": 0.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 39.74,
+        "logs": "evidence/empty-help-sections/nop"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 53.41,
+        "logs": "evidence/empty-help-sections/oracle"
+      },
+      "model": "gemini-3.1-flash-lite",
+      "package": "tasks/empty-help-sections",
+      "task": "empty-help-sections"
+    },
+    {
+      "surface": "choice-aliases",
+      "title": "Add optional aliases to Choice",
+      "candidate": 2,
+      "evidence": "evidence/choice-aliases",
+      "nop": {
+        "reward": 0.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 0,
+          "failed": 5,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 61.73,
+        "logs": "evidence/choice-aliases/nop"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 56.46,
+        "logs": "evidence/choice-aliases/oracle"
+      },
+      "model": "gemini-3.1-flash-lite",
+      "package": "tasks/choice-aliases",
+      "task": "choice-aliases"
+    },
+    {
+      "surface": "underline-color",
+      "title": "Add underline_color support to click.style",
+      "candidate": 1,
+      "evidence": "evidence/underline-color",
+      "nop": {
+        "reward": 0.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 0,
+          "failed": 5,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 53.18,
+        "logs": "evidence/underline-color/nop"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "regressions": {
+          "passed": 2434,
+          "failed": 0,
+          "skipped": 25,
+          "errors": 0
+        },
+        "features": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "seconds": 56.81,
+        "logs": "evidence/underline-color/oracle"
+      },
+      "model": "gemini-3.1-flash-lite",
+      "package": "tasks/underline-color",
+      "task": "underline-color"
+    }
+  ]
+}

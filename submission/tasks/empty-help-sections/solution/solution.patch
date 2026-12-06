@@ -1,0 +1,29 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -271,19 +271,25 @@
+                 self.write("\n")
+ 
+     @contextmanager
+-    def section(self, name: str) -> cabc.Generator[None]:
++    def section(self, name: str, omit_empty: bool = False) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,
+         and the indents.
+ 
+         :param name: the section name that is written as heading.
++        :param omit_empty: if set to True, the section will be omitted if
++                           no content is written to it.
+         """
++        before_len = len(self.buffer)
+         self.write_paragraph()
+         self.write_heading(name)
++        after_len = len(self.buffer)
+         self.indent()
+         try:
+             yield
+         finally:
+             self.dedent()
++            if omit_empty and len(self.buffer) == after_len:
++                del self.buffer[before_len:]
+ 
+     @contextmanager
+     def indentation(self) -> cabc.Generator[None]:

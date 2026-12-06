@@ -1,0 +1,52 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_section_omit_empty_true _________________________
+/tests/test_feature.py:6: in test_section_omit_empty_true
+    with f.section('Empty', omit_empty=True):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+________________________ test_section_omit_empty_false _________________________
+/tests/test_feature.py:12: in test_section_omit_empty_false
+    with f.section('Empty', omit_empty=False):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+__________________ test_section_with_content_omit_empty_true ___________________
+/tests/test_feature.py:18: in test_section_with_content_omit_empty_true
+    with f.section('Filled', omit_empty=True):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+_____________________ test_section_nested_omit_empty_true ______________________
+/tests/test_feature.py:25: in test_section_nested_omit_empty_true
+    with f.section('Outer', omit_empty=True):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_section_omit_empty_true - TypeError: He...
+FAILED ../tests/test_feature.py::test_section_omit_empty_false - TypeError: H...
+FAILED ../tests/test_feature.py::test_section_with_content_omit_empty_true - ...
+FAILED ../tests/test_feature.py::test_section_nested_omit_empty_true - TypeEr...
+4 failed in 0.12s

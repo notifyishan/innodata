@@ -1,0 +1,54 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1078,6 +1078,8 @@
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param suffix: A string or list of strings representing the allowed
++        file extensions. If provided, the path must end with one of these.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1103,6 +1105,7 @@
+     resolve_path: bool
+     allow_dash: bool
+     name: str
++    suffix: list[str] | None
+ 
+     def __init__(
+         self,
+@@ -1115,6 +1118,7 @@
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        suffix: str | list[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1125,6 +1129,7 @@
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
++        self.suffix = [suffix] if isinstance(suffix, str) else suffix
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+@@ -1229,6 +1234,18 @@
+                     param,
+                     ctx,
+                 )
++
++            if self.suffix is not None:
++                if not any(str(rv).endswith(s) for s in self.suffix):
++                    self.fail(
++                        _("{name} {filename!r} must have one of the following extensions: {suffixes}").format(
++                            name=self.name.title(),
++                            filename=format_filename(value),
++                            suffixes=", ".join(self.suffix),
++                        ),
++                        param,
++                        ctx,
++                    )
+ 
+         return self.coerce_path_result(rv)
+ 

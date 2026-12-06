@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_section_omit_empty_true",
+  "test_feature.py::test_section_omit_empty_false",
+  "test_feature.py::test_section_with_content_omit_empty_true",
+  "test_feature.py::test_section_nested_omit_empty_true"
+]

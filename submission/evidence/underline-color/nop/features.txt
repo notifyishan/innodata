@@ -1,0 +1,33 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_underline_color_rgb ___________________________
+/tests/test_feature.py:6: in test_underline_color_rgb
+    result = style('test', underline=True, underline_color=(255, 0, 0))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'
+___________________________ test_underline_color_256 ___________________________
+/tests/test_feature.py:10: in test_underline_color_256
+    result = style('test', underline=True, underline_color=196)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'
+_________________________ test_underline_color_invalid _________________________
+/tests/test_feature.py:15: in test_underline_color_invalid
+    style('test', underline=True, underline_color=999)
+E   TypeError: style() got an unexpected keyword argument 'underline_color'
+____________________ test_underline_color_no_underline_flag ____________________
+/tests/test_feature.py:19: in test_underline_color_no_underline_flag
+    result = style('test', underline_color='red')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'
+_______________________ test_underline_color_with_reset ________________________
+/tests/test_feature.py:23: in test_underline_color_with_reset
+    result = style('test', underline=True, underline_color='blue', reset=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_underline_color_rgb - TypeError: style(...
+FAILED ../tests/test_feature.py::test_underline_color_256 - TypeError: style(...
+FAILED ../tests/test_feature.py::test_underline_color_invalid - TypeError: st...
+FAILED ../tests/test_feature.py::test_underline_color_no_underline_flag - Typ...
+FAILED ../tests/test_feature.py::test_underline_color_with_reset - TypeError:...
+5 failed in 0.14s

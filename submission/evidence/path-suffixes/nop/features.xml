@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.119" timestamp="2026-12-06T10:22:24.087023+00:00" hostname="339e1d5a4e8f"><testcase classname="test_feature" name="test_path_suffix_valid" time="0.007"><failure message="TypeError: Path.__init__() got an unexpected keyword argument 'suffix'">/tests/test_feature.py:8: in test_path_suffix_valid
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'</failure></testcase><testcase classname="test_feature" name="test_path_suffix_invalid" time="0.004"><failure message="TypeError: Path.__init__() got an unexpected keyword argument 'suffix'">/tests/test_feature.py:14: in test_path_suffix_invalid
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'</failure></testcase><testcase classname="test_feature" name="test_path_suffix_list" time="0.005"><failure message="TypeError: Path.__init__() got an unexpected keyword argument 'suffix'">/tests/test_feature.py:21: in test_path_suffix_list
+    p = Path(suffix=['.txt', '.json'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'</failure></testcase><testcase classname="test_feature" name="test_path_suffix_directory_ignored" time="0.002"><failure message="TypeError: Path.__init__() got an unexpected keyword argument 'suffix'">/tests/test_feature.py:27: in test_path_suffix_directory_ignored
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,3 @@
+# Inclusive DateTime Range Validation
+
+Extend the `DateTime` constructor to accept optional `min` and `max` arguments of type `datetime.datetime`. If provided, the `convert` method must validate that the parsed datetime falls within the inclusive range [min, max]. If a value is outside this range, raise a `click.BadParameter` with the message: '{value!r} is not in the range {min} to {max}.'. If the provided `min` or `max` are timezone-aware but the parsed value is naive (or vice versa), raise a `click.BadParameter` with the message: 'Timezone awareness mismatch between range bounds and parsed value.'. Missing bounds (None) are treated as unbounded.

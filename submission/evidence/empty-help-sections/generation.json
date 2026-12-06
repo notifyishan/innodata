@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "base": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "surface": "empty-help-sections",
+  "title": "Opt-in Omission of Empty Help Sections",
+  "novelty_rationale": "The feature is absent upstream because 'HelpFormatter' currently treats sections as unconditional structural elements. Upstream design assumes that if a developer calls 'section()', they intend for the heading to appear regardless of whether subsequent content is generated, prioritizing explicit structural control over dynamic conditional rendering."
+}

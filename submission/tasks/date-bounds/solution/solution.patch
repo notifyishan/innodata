@@ -1,0 +1,81 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -538,18 +538,22 @@
+                     which they should be tried. Defaults to
+                     ``'%Y-%m-%d'``, ``'%Y-%m-%dT%H:%M:%S'``,
+                     ``'%Y-%m-%d %H:%M:%S'``.
++    :param min: An optional minimum datetime (inclusive).
++    :param max: An optional maximum datetime (inclusive).
+     """
+ 
+     name = "datetime"
+ 
+     formats: cabc.Sequence[str]
+ 
+-    def __init__(self, formats: cabc.Sequence[str] | None = None):
++    def __init__(self, formats: cabc.Sequence[str] | None = None, min: datetime | None = None, max: datetime | None = None) -> None:
+         self.formats = formats or [
+             "%Y-%m-%d",
+             "%Y-%m-%dT%H:%M:%S",
+             "%Y-%m-%d %H:%M:%S",
+         ]
++        self.min = min
++        self.max = max
+ 
+     def to_info_dict(self) -> DateTimeInfoDict:
+         return {"formats": self.formats, **super().to_info_dict()}
+@@ -563,28 +567,33 @@
+         except ValueError:
+             return None
+ 
+-    def convert(
+-        self, value: t.Any, param: Parameter | None, ctx: Context | None
+-    ) -> datetime:
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> datetime:
+         if isinstance(value, datetime):
+-            return value
+-
+-        for format in self.formats:
+-            converted = self._try_to_convert_date(value, format)
+-
+-            if converted is not None:
+-                return converted
+-
+-        formats_str = ", ".join(map(repr, self.formats))
+-        self.fail(
+-            ngettext(
+-                "{value!r} does not match the format {format}.",
+-                "{value!r} does not match the formats {formats}.",
+-                len(self.formats),
+-            ).format(value=value, format=formats_str, formats=formats_str),
+-            param,
+-            ctx,
+-        )
++            dt = value
++        else:
++            for format in self.formats:
++                converted = self._try_to_convert_date(value, format)
++                if converted is not None:
++                    dt = converted
++                    break
++            else:
++                formats_str = ", ".join(map(repr, self.formats))
++                self.fail(ngettext("{value!r} does not match the format {format}.", "{value!r} does not match the formats {formats}.", len(self.formats)).format(value=value, format=formats_str, formats=formats_str), param, ctx)
++
++        if self.min is not None or self.max is not None:
++            is_dt_aware = dt.tzinfo is not None and dt.tzinfo.utcoffset(dt) is not None
++            for bound in (self.min, self.max):
++                if bound is not None:
++                    is_bound_aware = bound.tzinfo is not None and bound.tzinfo.utcoffset(bound) is not None
++                    if is_dt_aware != is_bound_aware:
++                        self.fail("Timezone awareness mismatch between range bounds and parsed value.", param, ctx)
++
++            if self.min is not None and dt < self.min:
++                self.fail(f"{value!r} is not in the range {self.min} to {self.max}.", param, ctx)
++            if self.max is not None and dt > self.max:
++                self.fail(f"{value!r} is not in the range {self.min} to {self.max}.", param, ctx)
++
++        return dt
+ 
+     def __repr__(self) -> str:
+         return "DateTime"

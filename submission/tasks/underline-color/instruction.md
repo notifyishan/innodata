@@ -1,0 +1,3 @@
+# Add underline_color support to click.style
+
+Add an optional parameter `underline_color: int | tuple[int, int, int] | str | None = None` to the `style` function. When provided, it should emit the ANSI sequence for underline color (typically `[58;2;...m` for RGB or `[58;5;...m` for 256-color). This parameter should only be processed if `underline` is True or implicitly enabled. If an invalid color is provided, it must raise a `ValueError`. The feature is absent upstream because Click's styling API historically focused on standard foreground/background color pairs and lacked the specific ANSI escape sequences for individual text decoration colors.

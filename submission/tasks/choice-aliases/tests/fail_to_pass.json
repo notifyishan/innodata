@@ -1,0 +1,7 @@
+[
+  "test_feature.py::test_choice_aliases_success",
+  "test_feature.py::test_choice_aliases_collision",
+  "test_feature.py::test_choice_aliases_invalid_target",
+  "test_feature.py::test_choice_aliases_case_insensitive",
+  "test_feature.py::test_choice_aliases_cli_integration"
+]

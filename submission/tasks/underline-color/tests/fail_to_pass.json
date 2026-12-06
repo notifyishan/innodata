@@ -1,0 +1,7 @@
+[
+  "test_feature.py::test_underline_color_rgb",
+  "test_feature.py::test_underline_color_256",
+  "test_feature.py::test_underline_color_invalid",
+  "test_feature.py::test_underline_color_no_underline_flag",
+  "test_feature.py::test_underline_color_with_reset"
+]

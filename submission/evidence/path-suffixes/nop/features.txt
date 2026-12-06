@@ -1,0 +1,28 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________________ test_path_suffix_valid ____________________________
+/tests/test_feature.py:8: in test_path_suffix_valid
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'
+___________________________ test_path_suffix_invalid ___________________________
+/tests/test_feature.py:14: in test_path_suffix_invalid
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'
+____________________________ test_path_suffix_list _____________________________
+/tests/test_feature.py:21: in test_path_suffix_list
+    p = Path(suffix=['.txt', '.json'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'
+______________________ test_path_suffix_directory_ignored ______________________
+/tests/test_feature.py:27: in test_path_suffix_directory_ignored
+    p = Path(suffix='.txt')
+        ^^^^^^^^^^^^^^^^^^^
+E   TypeError: Path.__init__() got an unexpected keyword argument 'suffix'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_path_suffix_valid - TypeError: Path.__i...
+FAILED ../tests/test_feature.py::test_path_suffix_invalid - TypeError: Path._...
+FAILED ../tests/test_feature.py::test_path_suffix_list - TypeError: Path.__in...
+FAILED ../tests/test_feature.py::test_path_suffix_directory_ignored - TypeErr...
+4 failed in 0.11s

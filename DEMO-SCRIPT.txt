@@ -1,0 +1,50 @@
+TRACK 1 DEMO — CLICK CODING TASK FACTORY
+
+Suggested length: 2 to 3 minutes. The participant guide asks for an end-to-end walkthrough and does not give a length or file format. Record your screen and microphone. Capture the actual run and cut long pauses during Docker builds and model calls. Hide API keys and unrelated windows.
+
+BEFORE RECORDING
+
+1. Open PowerShell in the code factory workspace and leave Docker Desktop running.
+2. Open pilot-output/verified-set/tasks/date-bounds/instruction.md.
+3. Open pilot-output/verified-set/validation.json and the verified-set/tasks folder. Increase the text size so a viewer can read it.
+4. Use a new output folder for the live run. If the live run rejects a candidate, explain what happened, then show the saved successful run as separate evidence. Never describe a saved run as the result of a failed live run.
+
+0:00–0:20 — INTRODUCTION AND INPUT
+Show: the project folder and the PowerShell command.
+Say: “Hi, I’m [your name]. This is my Track 1 Coding Task Factory. It takes a clean checkout of Click, a Python library for building command-line tools. I pinned Click 8.5.1 so the challenges all start from the same version.”
+
+0:20–0:55 — START THE FACTORY
+Show: run the PowerShell block below. Keep the candidate and baseline messages in the edit.
+Say: “The Python factory reads the Click source and asks Gemini to draft a feature request and its tests. Here I’m generating a date-bounds challenge. The new option would let a command reject dates outside a range. The factory collects the test cases and builds the Harbor package automatically.”
+
+0:55–1:35 — SHOW THE CHECKS
+Show: the live baseline message, then validation.json or the two Harbor result screens. If you switch to the saved successful run, say so.
+Say: “Harbor runs the challenge in Docker. On the clean checkout, the four new tests fail because the feature doesn’t exist yet, while all 2,434 passing Click tests still pass. That earns zero. The factory freezes the tests, asks Gemini for the solution, and runs Harbor again. In this verified run, all four feature tests pass and the same 2,434 existing tests pass. That earns one.”
+Optional line if the live run rejects a patch: “This candidate passed the new tests but broke an existing Click test, so the factory rejected it. I’ll show the saved successful run next.” Use that line only if the logs show it happened.
+
+1:35–2:15 — SHOW THE OUTPUT
+Show: the date-bounds task folder, then the five folders and the validation summary.
+Say: “Each challenge folder contains the instructions, a reference patch, the tests, a Dockerfile, and a metadata file with the starting commit. The five challenges are date bounds, choice aliases, hiding empty help sections, underline color, and filename suffix filtering. All five received zero before the reference patch and one afterward. The repository includes the commands to rerun the factory and the logs behind these scores.”
+
+POWERSHELL — LIVE GENERATION
+
+# Run these commands from the project folder.
+$env:GEMINI_API_KEY = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY', 'User')
+$env:WSLENV = (($env:WSLENV, 'GEMINI_API_KEY/u') | Where-Object { $_ }) -join ':'
+$demoFolder = "pilot-output/demo-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+wsl -d Ubuntu -- python3 -u factory.py --repo .track1-baseline --surface date-bounds --out $demoFolder
+
+POWERSHELL — OPTIONAL REPLAY OF THE SAVED PACKAGE
+
+wsl -d Ubuntu -- bash -lc '~/.local/bin/harbor run -p pilot-output/verified-set/tasks/date-bounds -a nop -k 1 -o pilot-output/demo-replay -y'
+wsl -d Ubuntu -- bash -lc '~/.local/bin/harbor run -p pilot-output/verified-set/tasks/date-bounds -a oracle -k 1 -o pilot-output/demo-replay -y'
+
+WHAT GOES IN THE SUBMISSION
+
+1. Runnable factory source and setup/run instructions (README).
+2. The five sample task packages, each pinned to the Click starting commit.
+3. Validation logs and metrics, including failure cases and any manual fixes. Mutation testing is strongly recommended by the guide.
+4. A technical explanation of the design, assumptions, reused components, model and tools, and how the tasks vary.
+5. The walkthrough video showing the pipeline operating end to end.
+
+The participant guide does not specify an upload portal, video host, length, or format. Confirm submission logistics using the organizer's separate instructions. The five selected packages and logs included in the repository are under submission/. The local verified-set and demo-replay folders remain under pilot-output/.

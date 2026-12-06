@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_path_suffix_valid",
+  "test_feature.py::test_path_suffix_invalid",
+  "test_feature.py::test_path_suffix_list",
+  "test_feature.py::test_path_suffix_directory_ignored"
+]

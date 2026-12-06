@@ -1,0 +1,32 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_choice_aliases_success __________________________
+/tests/test_feature.py:7: in test_choice_aliases_success
+    c = Choice(['foo', 'bar'], aliases={'f': 'foo', 'b': 'bar'})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+________________________ test_choice_aliases_collision _________________________
+/tests/test_feature.py:13: in test_choice_aliases_collision
+    Choice(['foo', 'bar'], aliases={'foo': 'bar'})
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+______________________ test_choice_aliases_invalid_target ______________________
+/tests/test_feature.py:17: in test_choice_aliases_invalid_target
+    Choice(['foo'], aliases={'f': 'baz'})
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_choice_aliases_case_insensitive _____________________
+/tests/test_feature.py:20: in test_choice_aliases_case_insensitive
+    c = Choice(['Foo', 'Bar'], case_sensitive=False, aliases={'f': 'Foo'})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_choice_aliases_cli_integration ______________________
+/tests/test_feature.py:26: in test_choice_aliases_cli_integration
+    @click.option('--opt', type=Choice(['apple', 'banana'], aliases={'a': 'apple'}))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_choice_aliases_success - TypeError: Cho...
+FAILED ../tests/test_feature.py::test_choice_aliases_collision - TypeError: C...
+FAILED ../tests/test_feature.py::test_choice_aliases_invalid_target - TypeErr...
+FAILED ../tests/test_feature.py::test_choice_aliases_case_insensitive - TypeE...
+FAILED ../tests/test_feature.py::test_choice_aliases_cli_integration - TypeEr...
+5 failed in 0.17s

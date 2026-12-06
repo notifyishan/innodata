@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.152" timestamp="2026-12-06T10:34:22.971767+00:00" hostname="d126c205cc37"><testcase classname="test_feature" name="test_underline_color_rgb" time="0.001"><failure message="TypeError: style() got an unexpected keyword argument 'underline_color'">/tests/test_feature.py:6: in test_underline_color_rgb
+    result = style('test', underline=True, underline_color=(255, 0, 0))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'</failure></testcase><testcase classname="test_feature" name="test_underline_color_256" time="0.002"><failure message="TypeError: style() got an unexpected keyword argument 'underline_color'">/tests/test_feature.py:10: in test_underline_color_256
+    result = style('test', underline=True, underline_color=196)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'</failure></testcase><testcase classname="test_feature" name="test_underline_color_invalid" time="0.001"><failure message="TypeError: style() got an unexpected keyword argument 'underline_color'">/tests/test_feature.py:15: in test_underline_color_invalid
+    style('test', underline=True, underline_color=999)
+E   TypeError: style() got an unexpected keyword argument 'underline_color'</failure></testcase><testcase classname="test_feature" name="test_underline_color_no_underline_flag" time="0.001"><failure message="TypeError: style() got an unexpected keyword argument 'underline_color'">/tests/test_feature.py:19: in test_underline_color_no_underline_flag
+    result = style('test', underline_color='red')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'</failure></testcase><testcase classname="test_feature" name="test_underline_color_with_reset" time="0.001"><failure message="TypeError: style() got an unexpected keyword argument 'underline_color'">/tests/test_feature.py:23: in test_underline_color_with_reset
+    result = style('test', underline=True, underline_color='blue', reset=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'underline_color'</failure></testcase></testsuite></testsuites>

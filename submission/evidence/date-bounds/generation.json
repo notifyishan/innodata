@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "base": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "surface": "date-bounds",
+  "title": "Inclusive DateTime Range Validation",
+  "novelty_rationale": "The feature is absent upstream because Click's `DateTime` type is designed as a minimal parser for string-to-datetime conversion. Upstream maintains a strict separation between parsing (type conversion) and validation (which is typically handled by the application logic or custom `ParamType` subclasses), prioritizing a lightweight implementation over built-in range constraints."
+}

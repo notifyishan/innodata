@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_range_validation_success",
+  "test_feature.py::test_range_validation_out_of_bounds",
+  "test_feature.py::test_timezone_mismatch",
+  "test_feature.py::test_unbounded_range"
+]
